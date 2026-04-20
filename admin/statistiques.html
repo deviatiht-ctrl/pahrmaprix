@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Statistiques — Admin Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-mobile-header">
+    <button class="menu-toggle" id="admin-menu-toggle"><i data-lucide="menu"></i></button>
+    <span style="font-weight:700">Statistiques</span>
+    <span></span>
+  </div>
+  <div class="admin-sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="sidebar-brand"><span class="brand-icon"><img src="../icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><div><div class="brand-text">Pharma prix</div><div class="brand-sub">Administration</div></div></a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="link-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+        <a href="commandes.html" class="sidebar-link"><span class="link-icon"><i data-lucide="package"></i></span> Commandes</a>
+        <a href="produits.html" class="sidebar-link"><span class="link-icon"><i data-lucide="pill"></i></span> Produits</a>
+        <a href="ordonnances.html" class="sidebar-link"><span class="link-icon"><i data-lucide="file-text"></i></span> Ordonnances</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Gestion</div>
+        <a href="livraisons.html" class="sidebar-link"><span class="link-icon"><i data-lucide="truck"></i></span> Livraisons</a>
+        <a href="messages.html" class="sidebar-link"><span class="link-icon"><i data-lucide="message-circle"></i></span> Messages</a>
+        <a href="statistiques.html" class="sidebar-link active"><span class="link-icon"><i data-lucide="trending-up"></i></span> Statistiques</a>
+        <a href="parametres.html" class="sidebar-link"><span class="link-icon"><i data-lucide="settings"></i></span> Paramètres</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="admin-user"><div class="admin-avatar" id="admin-avatar">A</div><div class="admin-info"><div class="admin-name-text" id="admin-name">Admin</div><div class="admin-role">Administrateur</div></div></div>
+        <a href="#" id="admin-logout" style="display:block;margin-top:12px;font-size:0.8rem;color:rgba(255,255,255,0.5);text-decoration:none"><i data-lucide="log-out"></i> Déconnexion</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1>Statistiques</h1>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-card">
+          <div class="stat-icon green"><i data-lucide="banknote"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Revenus totaux</div>
+            <div class="stat-value" id="stat-total-revenue">HTG 0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i data-lucide="package"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Commandes totales</div>
+            <div class="stat-value" id="stat-total-orders">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i data-lucide="users"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Clients</div>
+            <div class="stat-value" id="stat-total-customers">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i data-lucide="pill"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Produits actifs</div>
+            <div class="stat-value" id="stat-total-products">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i data-lucide="receipt"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Panier moyen</div>
+            <div class="stat-value" id="stat-avg-order">HTG 0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i data-lucide="bar-chart-2"></i></div>
+          <div class="stat-info">
+            <div class="stat-label">Taux de conversion</div>
+            <div class="stat-value" id="stat-conversion">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-6)">
+
+        <div class="form-card">
+          <h3 style="margin-bottom:var(--space-4)">Top 10 Produits</h3>
+          <div id="top-products-list">
+            <div class="text-center" style="padding:var(--space-6)"><div class="spinner" style="margin:0 auto"></div></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:var(--space-4)">Méthodes de paiement</h3>
+          <div id="payment-stats">
+            <div class="text-center" style="padding:var(--space-6)"><div class="spinner" style="margin:0 auto"></div></div>
+          </div>
+        </div>
+
+        <div class="form-card" style="grid-column:1/-1">
+          <h3 style="margin-bottom:var(--space-4)">Commandes par zone</h3>
+          <div id="zone-stats">
+            <div class="text-center" style="padding:var(--space-6)"><div class="spinner" style="margin:0 auto"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script src="../js/admin/statistiques.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+

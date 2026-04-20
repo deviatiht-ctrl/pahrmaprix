@@ -1,0 +1,425 @@
+/* ============================================================
+   ORDONNANCE PAGE — PharmaPlus v2 Redesign
+   ============================================================ */
+
+/* ===== HERO BANNER ===== */
+.ordo-hero {
+  position: relative;
+  background: linear-gradient(135deg, #07111F 0%, #0A2463 55%, #0F3460 100%);
+  padding: var(--space-16) 0 var(--space-14);
+  overflow: hidden;
+}
+
+.ordo-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.ordo-hero-bg::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(0,193,106,0.35) 0%, transparent 65%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.ordo-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.ordo-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0,193,106,0.12);
+  border: 1px solid rgba(0,193,106,0.35);
+  color: #2EE88A;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-5);
+}
+.ordo-hero-badge svg { width: 13px; height: 13px; }
+
+.ordo-hero-content h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
+}
+
+.ordo-hero-content p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: var(--space-8);
+}
+
+.ordo-hero-stats {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.ordo-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 500;
+}
+.ordo-stat-item svg { width: 15px; height: 15px; color: #2EE88A; }
+
+/* ===== MAIN SECTION ===== */
+.ordo-main-section { background: var(--gray-50); }
+
+.ordo-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+  align-items: start;
+}
+
+/* ===== INFO CARD (left) ===== */
+.ordo-info-card {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--gray-100);
+  padding: var(--space-7);
+  position: sticky;
+  top: 90px;
+}
+
+.ordo-info-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.ordo-info-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--green-pale);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ordo-info-icon svg { width: 24px; height: 24px; color: var(--green); }
+
+.ordo-info-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+.ordo-info-header p {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+}
+
+/* Steps */
+.ordo-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.ordo-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  background: var(--gradient-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.step-body strong {
+  font-size: 0.88rem;
+  color: var(--dark);
+  font-weight: 600;
+}
+.step-body span {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+}
+
+/* Features */
+.ordo-info-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--gray-100);
+}
+
+.ordo-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--gray-500);
+}
+.ordo-feature svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+
+/* ===== UPLOAD CARD ===== */
+.ordonnance-upload-card {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--gray-100);
+  padding: var(--space-7);
+}
+
+.ordonnance-upload-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ordonnance-upload-card h2 svg { width: 18px; height: 18px; color: var(--green); }
+
+.upload-zone {
+  border: 2px dashed var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  background: var(--gray-50);
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+.upload-zone:hover .upload-icon, .upload-zone.drag-over .upload-icon { background: var(--green); color: white; }
+
+.upload-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--green-pale);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  transition: all var(--transition-base);
+  color: var(--green);
+}
+.upload-icon svg { width: 28px; height: 28px; }
+
+.upload-zone h3 { font-size: 0.95rem; color: var(--dark); margin-bottom: var(--space-2); }
+.upload-zone p { font-size: 0.83rem; color: var(--gray-400); }
+.upload-formats {
+  margin-top: var(--space-3);
+  font-size: 0.73rem;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.upload-formats svg { width: 12px; height: 12px; }
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/* Upload button trigger */
+.upload-btn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  background: var(--gradient-green);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-top: var(--space-4);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,193,106,0.3);
+}
+.upload-btn-trigger svg { width: 15px; height: 15px; }
+
+/* Preview */
+.upload-preview { margin-top: var(--space-6); display: none; }
+.upload-preview.visible { display: block; }
+
+.preview-container {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--gray-50);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--gray-100);
+}
+.preview-container img {
+  max-width: 120px;
+  max-height: 120px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+.preview-info { flex: 1; }
+.preview-filename { font-size: 0.86rem; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.preview-size { font-size: 0.76rem; color: var(--gray-400); }
+
+.preview-remove {
+  width: 30px;
+  height: 30px;
+  background: rgba(239,68,68,0.1);
+  color: var(--danger);
+  border: none;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+.preview-remove svg { width: 15px; height: 15px; }
+.preview-remove:hover { background: var(--danger); color: white; }
+
+.upload-submit { margin-top: var(--space-5); }
+
+/* ===== STATUS LIST ===== */
+.ordonnance-status-card {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--gray-100);
+  padding: var(--space-7);
+}
+
+.ordonnance-status-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ordonnance-status-card h2 svg { width: 18px; height: 18px; color: var(--green); }
+
+.ordonnance-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.ordonnance-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-base);
+}
+.ordonnance-item:hover { box-shadow: var(--shadow-sm); border-color: var(--gray-200); }
+
+.ordo-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+.ordo-thumb img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.ordo-thumb .no-preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-300);
+}
+.ordo-thumb .no-preview svg { width: 24px; height: 24px; }
+
+.ordo-info { flex: 1; min-width: 0; }
+.ordo-ref { font-size: 0.8rem; font-weight: 700; color: var(--dark); font-family: var(--font-mono); margin-bottom: 3px; }
+.ordo-date { font-size: 0.76rem; color: var(--gray-400); margin-bottom: 5px; }
+
+.ordo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ordo-status svg { width: 11px; height: 11px; }
+
+.ordo-status.en_attente { background: #FEF3C7; color: #92400E; }
+.ordo-status.approuvee  { background: var(--green-pale); color: var(--green-dark); }
+.ordo-status.rejetee    { background: #FEE2E2; color: #991B1B; }
+.ordo-status.expiree    { background: var(--gray-100); color: var(--gray-500); }
+
+.ordo-valid-date { font-size: 0.73rem; color: var(--gray-400); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+.ordo-valid-date svg { width: 12px; height: 12px; }
+.ordo-notes { font-size: 0.78rem; color: var(--danger); margin-top: 4px; font-style: italic; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .ordo-top-grid { grid-template-columns: 1fr; }
+  .ordo-info-card { position: static; }
+}
+
+@media (max-width: 600px) {
+  .ordo-hero { padding: var(--space-10) 0 var(--space-8); }
+  .ordo-hero-stats { gap: var(--space-4); }
+  .ordo-info-card,
+  .ordonnance-upload-card,
+  .ordonnance-status-card { padding: var(--space-5); }
+  .upload-zone { padding: var(--space-8) var(--space-4); }
+  .ordonnance-item { flex-direction: column; align-items: flex-start; }
+}

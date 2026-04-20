@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Messages — Admin Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-mobile-header">
+    <button class="menu-toggle" id="admin-menu-toggle"><i data-lucide="menu"></i></button>
+    <span style="font-weight:700">Messages</span>
+    <span></span>
+  </div>
+  <div class="admin-sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="sidebar-brand"><span class="brand-icon"><img src="../icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><div><div class="brand-text">Pharma prix</div><div class="brand-sub">Administration</div></div></a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="link-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+        <a href="commandes.html" class="sidebar-link"><span class="link-icon"><i data-lucide="package"></i></span> Commandes</a>
+        <a href="produits.html" class="sidebar-link"><span class="link-icon"><i data-lucide="pill"></i></span> Produits</a>
+        <a href="ordonnances.html" class="sidebar-link"><span class="link-icon"><i data-lucide="file-text"></i></span> Ordonnances</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Gestion</div>
+        <a href="livraisons.html" class="sidebar-link"><span class="link-icon"><i data-lucide="truck"></i></span> Livraisons</a>
+        <a href="messages.html" class="sidebar-link active"><span class="link-icon"><i data-lucide="message-circle"></i></span> Messages</a>
+        <a href="statistiques.html" class="sidebar-link"><span class="link-icon"><i data-lucide="trending-up"></i></span> Statistiques</a>
+        <a href="parametres.html" class="sidebar-link"><span class="link-icon"><i data-lucide="settings"></i></span> Paramètres</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="admin-user"><div class="admin-avatar" id="admin-avatar">A</div><div class="admin-info"><div class="admin-name-text" id="admin-name">Admin</div><div class="admin-role">Administrateur</div></div></div>
+        <a href="#" id="admin-logout" style="display:block;margin-top:12px;font-size:0.8rem;color:rgba(255,255,255,0.5);text-decoration:none"><i data-lucide="log-out"></i> Déconnexion</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1>Messages</h1>
+          <span class="text-sm text-muted" id="messages-count">0 messages</span>
+        </div>
+      </div>
+
+      <div class="admin-table-card">
+        <div style="overflow-x:auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Expéditeur</th>
+                <th>Sujet</th>
+                <th>Message</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messages-tbody">
+              <tr><td colspan="6" class="text-center" style="padding:40px"><div class="spinner" style="margin:0 auto"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message Modal -->
+  <div class="modal-overlay" id="message-modal" onclick="if(event.target===this)closeMessageModal()">
+    <div class="modal-card" style="max-width:600px;width:95%;max-height:80vh;overflow-y:auto">
+      <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
+        <h2 style="font-size:1.1rem;margin:0">Message</h2>
+        <button onclick="closeMessageModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer"><i data-lucide="x"></i></button>
+      </div>
+      <div style="display:grid;gap:var(--space-3);font-size:0.9rem;margin-bottom:var(--space-6)">
+        <div style="display:flex;gap:8px"><strong style="min-width:80px">De :</strong><span id="modal-message-nom"></span></div>
+        <div style="display:flex;gap:8px"><strong style="min-width:80px">Email :</strong><span id="modal-message-email"></span></div>
+        <div style="display:flex;gap:8px"><strong style="min-width:80px">Tél :</strong><span id="modal-message-tel"></span></div>
+        <div style="display:flex;gap:8px"><strong style="min-width:80px">Sujet :</strong><span id="modal-message-sujet"></span></div>
+        <div style="display:flex;gap:8px"><strong style="min-width:80px">Date :</strong><span id="modal-message-date"></span></div>
+      </div>
+      <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6);line-height:1.7;white-space:pre-wrap" id="modal-message-contenu"></div>
+      <div style="display:flex;gap:var(--space-3);justify-content:flex-end">
+        <a href="#" id="modal-reply-link" class="btn btn-primary btn-sm"><i data-lucide="mail"></i> Répondre par email</a>
+        <button onclick="closeMessageModal()" class="btn btn-ghost btn-sm">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script src="../js/admin/messages.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+

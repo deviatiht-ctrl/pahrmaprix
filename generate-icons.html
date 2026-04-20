@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Générateur d'icônes PWA — Pharma prix</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #F8FAFC; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; gap: 24px; }
+    h1 { font-size: 1.4rem; font-weight: 700; color: #0F172A; text-align: center; }
+    p { font-size: 0.9rem; color: #64748B; text-align: center; max-width: 480px; line-height: 1.6; }
+    .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 8px 0; }
+    .icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    canvas { border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    a.dl-btn {
+      display: inline-block; padding: 7px 18px; background: #00C16A; color: white;
+      border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none;
+      transition: filter 0.2s;
+    }
+    a.dl-btn:hover { filter: brightness(1.1); }
+    .label { font-size: 0.75rem; color: #94A3B8; font-weight: 600; }
+    .btn-all {
+      padding: 13px 32px; background: #0F172A; color: white; border: none;
+      border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      letter-spacing: -0.01em; transition: all 0.2s;
+    }
+    .btn-all:hover { background: #1E293B; transform: scale(1.02); }
+    .instructions {
+      background: white; border-radius: 16px; padding: 20px 24px;
+      max-width: 520px; width: 100%; border: 1px solid #E2E8F0;
+      font-size: 0.85rem; color: #475569; line-height: 1.7;
+    }
+    .instructions h3 { font-size: 0.9rem; color: #0F172A; margin-bottom: 10px; font-weight: 700; }
+    .instructions ol { padding-left: 18px; }
+    .instructions li { margin-bottom: 4px; }
+    .instructions code { background: #F1F5F9; padding: 1px 6px; border-radius: 4px; font-size: 0.82rem; }
+    .note { font-size: 0.78rem; color: #94A3B8; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Générateur d'icônes PWA — Pharma prix</h1>
+  <p>Cliquez sur <strong>« Télécharger tout »</strong> pour générer toutes les icônes PNG et les placer dans le dossier <code>icons/</code>.</p>
+
+  <div class="grid" id="icon-grid"></div>
+
+  <button class="btn-all" onclick="downloadAll()">⬇ Télécharger toutes les icônes</button>
+
+  <div class="instructions">
+    <h3>📂 Instructions après téléchargement</h3>
+    <ol>
+      <li>Téléchargez toutes les icônes ci-dessus</li>
+      <li>Placez-les dans le dossier <code>icons/</code> de votre projet</li>
+      <li>Vérifiez que les fichiers suivants existent :
+        <ul style="padding-left:16px;margin-top:4px">
+          <li><code>icons/icon-96.png</code></li>
+          <li><code>icons/icon-192.png</code></li>
+          <li><code>icons/icon-512.png</code></li>
+          <li><code>icons/icon-maskable.png</code></li>
+        </ul>
+      </li>
+      <li>Votre PWA est prête à être installée !</li>
+    </ol>
+  </div>
+
+  <p class="note">Ce fichier peut être supprimé après génération des icônes.</p>
+
+  <script>
+    const SIZES = [
+      { size: 96,  name: 'icon-96',        radius: 18, maskable: false },
+      { size: 192, name: 'icon-192',        radius: 36, maskable: false },
+      { size: 512, name: 'icon-512',        radius: 90, maskable: false },
+      { size: 512, name: 'icon-maskable',   radius: 0,  maskable: true  },
+    ];
+
+    const GREEN      = '#00C16A';
+    const GREEN_DARK = '#00A659';
+    const DARK_BLUE  = '#0A2463';
+    const WHITE      = '#FFFFFF';
+
+    function drawIcon(canvas, size, radiusPx, maskable) {
+      const ctx = canvas.getContext('2d');
+      canvas.width  = size;
+      canvas.height = size;
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, GREEN);
+      grad.addColorStop(1, GREEN_DARK);
+
+      if (maskable) {
+        // Maskable: full-bleed square background
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+      } else {
+        // Rounded rect background
+        ctx.beginPath();
+        roundRect(ctx, 0, 0, size, size, radiusPx);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Subtle inner highlight
+      const highlight = ctx.createRadialGradient(size * 0.35, size * 0.25, 0, size * 0.5, size * 0.5, size * 0.7);
+      highlight.addColorStop(0, 'rgba(255,255,255,0.18)');
+      highlight.addColorStop(1, 'rgba(255,255,255,0)');
+      if (maskable) {
+        ctx.fillStyle = highlight;
+        ctx.fillRect(0, 0, size, size);
+      } else {
+        ctx.beginPath();
+        roundRect(ctx, 0, 0, size, size, radiusPx);
+        ctx.fillStyle = highlight;
+        ctx.fill();
+      }
+
+      // Cross icon (pharmacy symbol)
+      const barW  = size * 0.17;
+      const barH  = size * 0.5;
+      const cx    = size / 2;
+      const cy    = size / 2;
+      const barR  = barW * 0.35;
+
+      ctx.fillStyle = WHITE;
+
+      // Horizontal bar
+      roundRectFill(ctx, cx - barH / 2, cy - barW / 2, barH, barW, barR);
+      // Vertical bar
+      roundRectFill(ctx, cx - barW / 2, cy - barH / 2, barW, barH, barR);
+    }
+
+    function roundRectFill(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      roundRect(ctx, x, y, w, h, r);
+      ctx.fill();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+    }
+
+    const grid = document.getElementById('icon-grid');
+    const canvases = [];
+
+    SIZES.forEach(({ size, name, radius, maskable }) => {
+      const item = document.createElement('div');
+      item.className = 'icon-item';
+
+      const label = document.createElement('div');
+      label.className = 'label';
+      label.textContent = `${name}.png (${size}×${size})`;
+
+      const canvas = document.createElement('canvas');
+      const displaySize = Math.min(size, 120);
+      canvas.style.width  = displaySize + 'px';
+      canvas.style.height = displaySize + 'px';
+      if (maskable) {
+        canvas.style.borderRadius = '0';
+        canvas.style.outline = '2px dashed #CBD5E1';
+        canvas.title = 'Maskable: zone sûre = cercle central';
+      }
+      drawIcon(canvas, size, radius, maskable);
+
+      const link = document.createElement('a');
+      link.className = 'dl-btn';
+      link.textContent = 'Télécharger';
+      link.download = name + '.png';
+      link.href = canvas.toDataURL('image/png');
+
+      item.appendChild(label);
+      item.appendChild(canvas);
+      item.appendChild(link);
+      grid.appendChild(item);
+
+      canvases.push({ canvas, name });
+    });
+
+    function downloadAll() {
+      canvases.forEach(({ canvas, name }, i) => {
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.download = name + '.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        }, i * 300);
+      });
+    }
+  </script>
+</body>
+</html>
+

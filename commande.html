@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Passer commande â€” Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/navbar.css"/>
+  <link rel="stylesheet" href="css/mobile-nav.css"/>
+  <link rel="stylesheet" href="css/commande.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#00C16A"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Pharma prix"/>
+  <link rel="apple-touch-icon" href="icons/icon.svg"/>
+  <link rel="stylesheet" href="css/pwa.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand"><span class="brand-icon"><img src="icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><span class="brand-text">Pharma<span class="brand-plus"> prix</span></span></a>
+      <div class="navbar-links"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="ordonnance.html">Ordonnance</a><a href="contact.html">Contact</a></div>
+      <div class="navbar-actions">
+        <a href="panier.html" class="navbar-cart" title="Panier"><i data-lucide="shopping-cart"></i> <span class="cart-badge-count" style="display:none">0</span></a>
+        <a href="login.html" id="nav-login-btn" class="btn btn-sm btn-primary" style="display:none">Se connecter</a>
+        <div class="user-dropdown" style="display:none">
+          <button class="user-dropdown-btn"><span class="user-avatar">U</span><span id="nav-user-name">Utilisateur</span></button>
+          <div class="user-dropdown-menu">
+            <span class="dropdown-email" id="nav-user-email"></span>
+            <a href="profil.html"><i data-lucide="user"></i> Mon profil</a><a href="profil.html#commandes"><i data-lucide="package"></i> Mes commandes</a>
+            <div class="dropdown-divider"></div><a href="#" class="logout-btn danger"><i data-lucide="log-out"></i> DÃ©connexion</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="checkout-container">
+
+        <!-- Step Indicators -->
+        <div class="checkout-steps">
+          <div class="step-item active">
+            <span class="step-circle">1</span>
+            <span class="step-label">Livraison</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <span class="step-circle">2</span>
+            <span class="step-label">Paiement</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <span class="step-circle">3</span>
+            <span class="step-label">RÃ©sumÃ©</span>
+          </div>
+        </div>
+
+        <!-- Ordonnance Alert -->
+        <div class="alert alert-warning" id="checkout-ordo-alert" style="display:none"></div>
+
+        <!-- STEP 1: LIVRAISON -->
+        <div class="checkout-step" data-step="1">
+          <div class="checkout-card">
+            <h2><span class="step-icon"><i data-lucide="truck"></i></span> Adresse de livraison</h2>
+            <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+              <div class="form-group">
+                <label for="livraison-nom">Nom complet *</label>
+                <input type="text" id="livraison-nom" placeholder="Votre nom" required/>
+              </div>
+              <div class="form-group">
+                <label for="livraison-tel">TÃ©lÃ©phone *</label>
+                <input type="tel" id="livraison-tel" placeholder="+509 XXXX XXXX" required/>
+              </div>
+              <div class="form-group">
+                <label for="livraison-whatsapp">WhatsApp</label>
+                <input type="tel" id="livraison-whatsapp" placeholder="+509 XXXX XXXX"/>
+              </div>
+              <div class="form-group">
+                <label for="livraison-ville">Ville</label>
+                <input type="text" id="livraison-ville" placeholder="Port-au-Prince"/>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label for="livraison-adresse">Adresse complÃ¨te *</label>
+                <input type="text" id="livraison-adresse" placeholder="Rue, numÃ©ro, quartier..." required/>
+              </div>
+              <div class="form-group">
+                <label for="livraison-repere">Point de repÃ¨re</label>
+                <input type="text" id="livraison-repere" placeholder="PrÃ¨s de..."/>
+              </div>
+              <div class="form-group">
+                <label for="livraison-notes">Notes spÃ©ciales</label>
+                <input type="text" id="livraison-notes" placeholder="Instructions spÃ©ciales..."/>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <h2><span class="step-icon"><i data-lucide="map-pin"></i></span> Zone de livraison</h2>
+            <div class="zone-cards" id="zone-cards"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:var(--space-4);font-size:0.9rem">
+              <span>Frais de livraison: <strong id="delivery-fee-display">â€”</strong></span>
+              <span>Total: <strong id="step1-total" style="color:var(--green)">â€”</strong></span>
+            </div>
+          </div>
+
+          <div class="checkout-nav">
+            <a href="panier.html" class="btn btn-ghost">â† Retour au panier</a>
+            <button class="btn btn-primary" onclick="nextStep()">Continuer vers le paiement â†’</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: PAIEMENT -->
+        <div class="checkout-step" data-step="2" style="display:none">
+          <div class="checkout-card">
+            <h2><span class="step-icon"><i data-lucide="credit-card"></i></span> Mode de paiement</h2>
+            <div class="payment-methods">
+
+              <div class="payment-method" data-method="stripe">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="stripe"/>
+                  <span class="payment-logo"><i data-lucide="credit-card"></i></span>
+                  <span class="payment-name">Carte bancaire</span>
+                  <span class="payment-badge badge badge-green">SÃ©curisÃ©</span>
+                </div>
+                <div class="payment-method-body">
+                  <div class="stripe-card-wrapper">
+                    <div id="stripe-card-element"></div>
+                  </div>
+                  <div id="stripe-error"></div>
+                </div>
+              </div>
+
+              <div class="payment-method" data-method="moncash">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="moncash"/>
+                  <span class="payment-logo"><i data-lucide="smartphone"></i></span>
+                  <span class="payment-name">MonCash</span>
+                  <span class="payment-badge badge badge-warning">Populaire</span>
+                </div>
+                <div class="payment-method-body"></div>
+              </div>
+
+              <div class="payment-method" data-method="natcash">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="natcash"/>
+                  <span class="payment-logo"><i data-lucide="smartphone"></i></span>
+                  <span class="payment-name">NatCash</span>
+                </div>
+                <div class="payment-method-body"></div>
+              </div>
+
+              <div class="payment-method" data-method="unibank">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="unibank"/>
+                  <span class="payment-logo"><i data-lucide="landmark"></i></span>
+                  <span class="payment-name">UniBank</span>
+                </div>
+                <div class="payment-method-body"></div>
+              </div>
+
+              <div class="payment-method" data-method="sogebank">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="sogebank"/>
+                  <span class="payment-logo"><i data-lucide="landmark"></i></span>
+                  <span class="payment-name">SogeBank</span>
+                </div>
+                <div class="payment-method-body"></div>
+              </div>
+
+              <div class="payment-method" data-method="especes">
+                <div class="payment-method-header">
+                  <input type="radio" name="payment" value="especes"/>
+                  <span class="payment-logo"><i data-lucide="banknote"></i></span>
+                  <span class="payment-name">EspÃ¨ces Ã  la livraison</span>
+                </div>
+                <div class="payment-method-body"></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="checkout-nav">
+            <button class="btn btn-ghost" onclick="prevStep()">â† Retour</button>
+            <button class="btn btn-primary" onclick="nextStep()">Voir le rÃ©sumÃ© â†’</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: RESUME -->
+        <div class="checkout-step" data-step="3" style="display:none">
+          <div class="checkout-card">
+            <h2><span class="step-icon"><i data-lucide="file-text"></i></span> RÃ©sumÃ© de la commande</h2>
+
+            <div class="summary-section">
+              <h4>Articles</h4>
+              <div class="summary-items" id="summary-items"></div>
+            </div>
+
+            <div class="summary-section">
+              <h4>Adresse de livraison</h4>
+              <div class="summary-address" id="summary-address"></div>
+            </div>
+
+            <div class="summary-section">
+              <h4>Mode de paiement</h4>
+              <div class="summary-payment-method" id="summary-payment"></div>
+            </div>
+
+            <div class="order-totals" id="order-totals"></div>
+          </div>
+
+          <div class="checkout-nav">
+            <button class="btn btn-ghost" onclick="prevStep()">â† Modifier</button>
+            <button class="btn btn-primary" id="confirm-order-btn" onclick="confirmOrder()"><i data-lucide="check-circle"></i> Confirmer la commande</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; 2024 Pharma prix. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/livraison.js"></script>
+  <script src="js/stripe.js"></script>
+  <script src="js/paiements-locaux.js"></script>
+  <script src="js/commande.js"></script>
+  <script src="js/pwa.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

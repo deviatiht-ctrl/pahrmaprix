@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Détail commande — Admin Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-mobile-header">
+    <button class="menu-toggle" id="admin-menu-toggle"><i data-lucide="menu"></i></button>
+    <span style="font-weight:700">Détail commande</span>
+    <span></span>
+  </div>
+  <div class="admin-sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="sidebar-brand"><span class="brand-icon"><img src="../icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><div><div class="brand-text">Pharma prix</div><div class="brand-sub">Administration</div></div></a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="link-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+        <a href="commandes.html" class="sidebar-link active"><span class="link-icon"><i data-lucide="package"></i></span> Commandes</a>
+        <a href="produits.html" class="sidebar-link"><span class="link-icon"><i data-lucide="pill"></i></span> Produits</a>
+        <a href="ordonnances.html" class="sidebar-link"><span class="link-icon"><i data-lucide="file-text"></i></span> Ordonnances</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Gestion</div>
+        <a href="livraisons.html" class="sidebar-link"><span class="link-icon"><i data-lucide="truck"></i></span> Livraisons</a>
+        <a href="messages.html" class="sidebar-link"><span class="link-icon"><i data-lucide="message-circle"></i></span> Messages</a>
+        <a href="statistiques.html" class="sidebar-link"><span class="link-icon"><i data-lucide="trending-up"></i></span> Statistiques</a>
+        <a href="parametres.html" class="sidebar-link"><span class="link-icon"><i data-lucide="settings"></i></span> Paramètres</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="admin-user"><div class="admin-avatar" id="admin-avatar">A</div><div class="admin-info"><div class="admin-name-text" id="admin-name">Admin</div><div class="admin-role">Administrateur</div></div></div>
+        <a href="#" id="admin-logout" style="display:block;margin-top:12px;font-size:0.8rem;color:rgba(255,255,255,0.5);text-decoration:none"><i data-lucide="log-out"></i> Déconnexion</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a href="commandes.html" class="btn btn-ghost btn-sm">← Retour</a>
+        </div>
+      </div>
+
+      <div id="order-detail-container">
+        <!-- Header -->
+        <div class="order-detail-header" id="order-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
+          <div class="spinner" style="margin:40px auto"></div>
+        </div>
+
+        <div class="order-detail-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:var(--space-6)">
+
+          <!-- Left Column -->
+          <div>
+            <!-- Items -->
+            <div class="form-card">
+              <h3>Articles commandés</h3>
+              <div style="overflow-x:auto">
+                <table class="table">
+                  <thead>
+                    <tr><th>Produit</th><th>Prix unit.</th><th>Qté</th><th>Total</th></tr>
+                  </thead>
+                  <tbody id="order-items"></tbody>
+                </table>
+              </div>
+              <div id="order-totals-detail" style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:2px solid var(--gray-100)"></div>
+            </div>
+
+            <!-- Status Update -->
+            <div class="form-card">
+              <h3>Mettre à jour le statut</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+                <div class="form-group">
+                  <label for="order-status-select">Statut de la commande</label>
+                  <select id="order-status-select">
+                    <option value="en_attente">En attente</option>
+                    <option value="confirmee">Confirmée</option>
+                    <option value="en_preparation">En préparation</option>
+                    <option value="prete">Prête</option>
+                    <option value="en_livraison">En livraison</option>
+                    <option value="livree">Livrée</option>
+                    <option value="annulee">Annulée</option>
+                    <option value="remboursee">Remboursée</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="order-admin-notes">Notes internes</label>
+                  <textarea id="order-admin-notes" rows="2" placeholder="Notes pour l'équipe..."></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="updateOrderStatus()" style="margin-top:var(--space-3)"><i data-lucide="save"></i> Sauvegarder</button>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Client Info -->
+            <div class="form-card">
+              <h3><i data-lucide="truck"></i> Adresse de livraison</h3>
+              <div id="order-client-info" style="font-size:0.9rem;line-height:1.6"></div>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="form-card">
+              <h3><i data-lucide="credit-card"></i> Paiement</h3>
+              <div id="order-payment-info" style="font-size:0.9rem;line-height:1.6"></div>
+            </div>
+
+            <!-- Ordonnance -->
+            <div class="form-card">
+              <h3><i data-lucide="file-text"></i> Ordonnance</h3>
+              <div id="order-ordonnance-info" style="font-size:0.9rem"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script src="../js/admin/commande-detail.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+

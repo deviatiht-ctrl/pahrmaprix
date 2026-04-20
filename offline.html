@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hors ligne — Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .offline-card {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 40px rgba(15,23,42,0.08);
+      border: 1px solid #F1F5F9;
+    }
+    .offline-icon {
+      width: 88px;
+      height: 88px;
+      background: linear-gradient(135deg, #00C16A, #00A659);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 8px 24px rgba(0,193,106,0.3);
+    }
+    .offline-icon svg { width: 44px; height: 44px; color: white; }
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+    p {
+      font-size: 0.92rem;
+      color: #64748B;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .offline-tips {
+      background: #F8FAFC;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .offline-tips h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .tip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+      padding: 6px 0;
+    }
+    .tip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00C16A;
+      flex-shrink: 0;
+    }
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00C16A, #00A659);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,193,106,0.35);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-retry:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-retry:active { transform: scale(0.98); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      text-decoration: none;
+    }
+    .brand-ico {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #00C16A, #00A659);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-ico svg { width: 14px; height: 14px; color: white; }
+    .brand-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: #00C16A; }
+    @media (max-width: 480px) {
+      .offline-card { padding: 36px 24px; border-radius: 20px; }
+      h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <div class="offline-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="1" y1="1" x2="23" y2="23"/>
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+        <path d="M10.71 5.05A16 16 0 0 1 22.56 9"/>
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <line x1="12" y1="20" x2="12.01" y2="20"/>
+      </svg>
+    </div>
+
+    <h1>Pas de connexion</h1>
+    <p>Vous êtes hors ligne. Vérifiez votre connexion internet et réessayez.</p>
+
+    <div class="offline-tips">
+      <h3>Suggestions</h3>
+      <div class="tip-item"><div class="tip-dot"></div> Vérifiez votre Wi-Fi ou données mobiles</div>
+      <div class="tip-item"><div class="tip-dot"></div> Activez le mode avion puis désactivez-le</div>
+      <div class="tip-item"><div class="tip-dot"></div> Les pages visitées sont disponibles hors ligne</div>
+    </div>
+
+    <button class="btn-retry" onclick="window.location.reload()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Réessayer
+    </button>
+
+    <a href="/index.html" class="brand">
+      <div class="brand-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="20" rx="3"/><rect x="2" y="8" width="20" height="8" rx="3"/></svg>
+      </div>
+      <span class="brand-name">Pharma<span> prix</span></span>
+    </a>
+  </div>
+</body>
+</html>

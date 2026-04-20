@@ -1,0 +1,10 @@
+const CONFIG = {
+  SUPABASE_URL:       'https://bowwcfkkyhzirtqohaoz.supabase.co',
+  SUPABASE_ANON_KEY:  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvd3djZmtreWh6aXJ0cW9oYW96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4NDcyMDQsImV4cCI6MjA4OTQyMzIwNH0.Posf23ezcPQE38_AuO4ZmQY0KttVhcY8Vhv67Vc0WlE',
+  STRIPE_PUBLIC_KEY:  'pk_live_YOUR_KEY',
+  DEVISE:             'HTG',
+  SYMBOLE_DEVISE:     'HTG ',
+  LIVRAISON_GRATUITE_MIN: 5000,
+  MAX_IMAGES_PRODUIT: 8,
+  STOCK_ALERTE_MIN:   10
+};

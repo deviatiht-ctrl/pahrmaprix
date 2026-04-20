@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ajouter un produit — Admin Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-mobile-header">
+    <button class="menu-toggle" id="admin-menu-toggle"><i data-lucide="menu"></i></button>
+    <span style="font-weight:700" id="page-title">Ajouter un produit</span>
+    <span></span>
+  </div>
+  <div class="admin-sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="sidebar-brand"><span class="brand-icon"><img src="../icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><div><div class="brand-text">Pharma prix</div><div class="brand-sub">Administration</div></div></a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="link-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+        <a href="commandes.html" class="sidebar-link"><span class="link-icon"><i data-lucide="package"></i></span> Commandes</a>
+        <a href="produits.html" class="sidebar-link active"><span class="link-icon"><i data-lucide="pill"></i></span> Produits</a>
+        <a href="ordonnances.html" class="sidebar-link"><span class="link-icon"><i data-lucide="file-text"></i></span> Ordonnances</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Gestion</div>
+        <a href="livraisons.html" class="sidebar-link"><span class="link-icon"><i data-lucide="truck"></i></span> Livraisons</a>
+        <a href="messages.html" class="sidebar-link"><span class="link-icon"><i data-lucide="message-circle"></i></span> Messages</a>
+        <a href="statistiques.html" class="sidebar-link"><span class="link-icon"><i data-lucide="trending-up"></i></span> Statistiques</a>
+        <a href="parametres.html" class="sidebar-link"><span class="link-icon"><i data-lucide="settings"></i></span> Paramètres</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="admin-user"><div class="admin-avatar" id="admin-avatar">A</div><div class="admin-info"><div class="admin-name-text" id="admin-name">Admin</div><div class="admin-role">Administrateur</div></div></div>
+        <a href="#" id="admin-logout" style="display:block;margin-top:12px;font-size:0.8rem;color:rgba(255,255,255,0.5);text-decoration:none"><i data-lucide="log-out"></i> Déconnexion</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <a href="produits.html" class="btn btn-ghost btn-sm" style="margin-right:8px">← Retour</a>
+          <h1 style="display:inline" id="page-title">Ajouter un produit</h1>
+        </div>
+      </div>
+
+      <form id="produit-form" class="produit-form" novalidate>
+
+        <!-- Info de base -->
+        <div class="form-card">
+          <h3>Informations générales</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="nom">Nom du produit *</label>
+              <input type="text" id="nom" placeholder="Ex: Paracétamol 500mg" required/>
+            </div>
+            <div class="form-group">
+              <label for="slug">Slug (URL)</label>
+              <input type="text" id="slug" placeholder="paracetamol-500mg"/>
+            </div>
+            <div class="form-group">
+              <label for="categorie_id">Catégorie</label>
+              <select id="categorie_id"><option value="">Sélectionnez...</option></select>
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="description_courte">Description courte</label>
+              <input type="text" id="description_courte" placeholder="Résumé court du produit" maxlength="200"/>
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="description">Description complète</label>
+              <textarea id="description" rows="4" placeholder="Description détaillée..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Images -->
+        <div class="form-card">
+          <h3>Images (max 8)</h3>
+          <div class="image-uploader">
+            <div class="upload-zone" id="upload-zone">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple style="display:none"/>
+              <div class="upload-icon"><i data-lucide="camera"></i></div>
+              <p>Cliquez ou glissez vos images ici</p>
+              <p class="text-sm text-muted">JPG, PNG, WebP — Max 5MB chacune</p>
+            </div>
+            <div class="image-previews" id="image-previews"></div>
+          </div>
+        </div>
+
+        <!-- Prix & Stock -->
+        <div class="form-card">
+          <h3>Prix & Stock</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label for="prix">Prix (HTG) *</label>
+              <input type="number" id="prix" min="0" step="0.01" placeholder="0.00" required/>
+            </div>
+            <div class="form-group">
+              <label for="prix_promo">Prix promo</label>
+              <input type="number" id="prix_promo" min="0" step="0.01" placeholder="0.00"/>
+            </div>
+            <div class="form-group">
+              <label for="devise">Devise</label>
+              <select id="devise">
+                <option value="HTG">HTG (Gourde)</option>
+                <option value="USD">USD (Dollar)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stock">Stock *</label>
+              <input type="number" id="stock" min="0" value="0" required/>
+            </div>
+            <div class="form-group">
+              <label for="stock_min_alerte">Alerte stock min</label>
+              <input type="number" id="stock_min_alerte" min="0" value="10"/>
+            </div>
+            <div class="form-group">
+              <label for="code_barre">Code barre</label>
+              <input type="text" id="code_barre" placeholder="EAN / UPC"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Détails pharmaceutiques -->
+        <div class="form-card">
+          <h3>Détails pharmaceutiques</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label for="dosage">Dosage</label>
+              <input type="text" id="dosage" placeholder="Ex: 500mg"/>
+            </div>
+            <div class="form-group">
+              <label for="forme">Forme</label>
+              <select id="forme">
+                <option value="">Sélectionnez...</option>
+                <option value="comprime">Comprimé</option>
+                <option value="gelule">Gélule</option>
+                <option value="sirop">Sirop</option>
+                <option value="creme">Crème</option>
+                <option value="injection">Injection</option>
+                <option value="suppositoire">Suppositoire</option>
+                <option value="gouttes">Gouttes</option>
+                <option value="pommade">Pommade</option>
+                <option value="patch">Patch</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fabricant">Fabricant</label>
+              <input type="text" id="fabricant" placeholder="Nom du fabricant"/>
+            </div>
+            <div class="form-group">
+              <label for="dci">DCI (substance active)</label>
+              <input type="text" id="dci" placeholder="Ex: Paracétamol"/>
+            </div>
+            <div class="form-group">
+              <label for="date_expiration">Date d'expiration</label>
+              <input type="date" id="date_expiration"/>
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:12px;padding-top:20px">
+              <label class="toggle">
+                <input type="checkbox" id="necessite_ordonnance"/>
+                <span class="toggle-slider"></span>
+              </label>
+              <span>Nécessite ordonnance</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-4)">
+            <div class="form-group">
+              <label for="contre_indications">Contre-indications</label>
+              <textarea id="contre_indications" rows="3" placeholder="Liste des contre-indications..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="effets_secondaires">Effets secondaires</label>
+              <textarea id="effets_secondaires" rows="3" placeholder="Effets secondaires possibles..."></textarea>
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="instructions_usage">Instructions d'utilisation</label>
+              <textarea id="instructions_usage" rows="3" placeholder="Comment utiliser ce médicament..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags & Options -->
+        <div class="form-card">
+          <h3>Tags & Options</h3>
+          <div class="form-group">
+            <label>Tags</label>
+            <div class="tags-display" id="tags-display"></div>
+            <input type="text" id="tag-input" placeholder="Tapez un tag et appuyez Entrée" style="margin-top:8px"/>
+          </div>
+          <div style="display:flex;gap:var(--space-8);margin-top:var(--space-4)">
+            <div style="display:flex;align-items:center;gap:12px">
+              <label class="toggle"><input type="checkbox" id="est_vedette"/><span class="toggle-slider"></span></label>
+              <span>Produit vedette</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <label class="toggle"><input type="checkbox" id="est_actif" checked/><span class="toggle-slider"></span></label>
+              <span>Actif (visible)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div style="display:flex;justify-content:flex-end;gap:var(--space-4);margin-top:var(--space-4)">
+          <a href="produits.html" class="btn btn-ghost">Annuler</a>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Ajouter le produit</button>
+        </div>
+
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script src="../js/admin/produit-form.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+

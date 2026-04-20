@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="110" fill="#00C16A"/>
+  <!-- Subtle inner glow -->
+  <rect width="512" height="512" rx="110" fill="url(#grad)" opacity="0.3"/>
+  <!-- Medical cross horizontal bar -->
+  <rect x="128" y="212" width="256" height="88" rx="18" fill="white"/>
+  <!-- Medical cross vertical bar -->
+  <rect x="212" y="128" width="88" height="256" rx="18" fill="white"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#00A659;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+</svg>

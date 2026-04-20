@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paramètres — Admin Pharma prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-mobile-header">
+    <button class="menu-toggle" id="admin-menu-toggle"><i data-lucide="menu"></i></button>
+    <span style="font-weight:700">Paramètres</span>
+    <span></span>
+  </div>
+  <div class="admin-sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="../index.html" class="sidebar-brand"><span class="brand-icon"><img src="../icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><div><div class="brand-text">Pharma prix</div><div class="brand-sub">Administration</div></div></a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Principal</div>
+        <a href="index.html" class="sidebar-link"><span class="link-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+        <a href="commandes.html" class="sidebar-link"><span class="link-icon"><i data-lucide="package"></i></span> Commandes</a>
+        <a href="produits.html" class="sidebar-link"><span class="link-icon"><i data-lucide="pill"></i></span> Produits</a>
+        <a href="ordonnances.html" class="sidebar-link"><span class="link-icon"><i data-lucide="file-text"></i></span> Ordonnances</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Gestion</div>
+        <a href="livraisons.html" class="sidebar-link"><span class="link-icon"><i data-lucide="truck"></i></span> Livraisons</a>
+        <a href="messages.html" class="sidebar-link"><span class="link-icon"><i data-lucide="message-circle"></i></span> Messages</a>
+        <a href="statistiques.html" class="sidebar-link"><span class="link-icon"><i data-lucide="trending-up"></i></span> Statistiques</a>
+        <a href="parametres.html" class="sidebar-link active"><span class="link-icon"><i data-lucide="settings"></i></span> Paramètres</a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="admin-user"><div class="admin-avatar" id="admin-avatar">A</div><div class="admin-info"><div class="admin-name-text" id="admin-name">Admin</div><div class="admin-role">Administrateur</div></div></div>
+        <a href="#" id="admin-logout" style="display:block;margin-top:12px;font-size:0.8rem;color:rgba(255,255,255,0.5);text-decoration:none"><i data-lucide="log-out"></i> Déconnexion</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1>Paramètres</h1>
+      </div>
+
+      <!-- Payment Settings -->
+      <form id="parametres-form">
+        <div class="form-card">
+          <h3><i data-lucide="credit-card"></i> Configuration des paiements</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label for="param-moncash_numero">Numéro MonCash</label>
+              <input type="text" id="param-moncash_numero" placeholder="+509 XXXX XXXX"/>
+            </div>
+            <div class="form-group">
+              <label for="param-natcash_numero">Numéro NatCash</label>
+              <input type="text" id="param-natcash_numero" placeholder="+509 XXXX XXXX"/>
+            </div>
+            <div class="form-group">
+              <label for="param-unibank_compte">Compte UniBank</label>
+              <input type="text" id="param-unibank_compte" placeholder="Numéro de compte"/>
+            </div>
+            <div class="form-group">
+              <label for="param-sogebank_compte">Compte SogeBank</label>
+              <input type="text" id="param-sogebank_compte" placeholder="Numéro de compte"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3><i data-lucide="store"></i> Informations de la pharmacie</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label for="param-nom_pharmacie">Nom de la pharmacie</label>
+              <input type="text" id="param-nom_pharmacie" placeholder="Pharma prix"/>
+            </div>
+            <div class="form-group">
+              <label for="param-telephone">Téléphone principal</label>
+              <input type="text" id="param-telephone" placeholder="+509 XXXX XXXX"/>
+            </div>
+            <div class="form-group">
+              <label for="param-email">Email</label>
+              <input type="email" id="param-email" placeholder="info@pharmaprix.ht"/>
+            </div>
+            <div class="form-group">
+              <label for="param-whatsapp">WhatsApp</label>
+              <input type="text" id="param-whatsapp" placeholder="+509 XXXX XXXX"/>
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="param-adresse">Adresse</label>
+              <input type="text" id="param-adresse" placeholder="Adresse complète"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3><i data-lucide="truck"></i> Livraison</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label for="param-livraison_gratuite_min">Minimum livraison gratuite (HTG)</label>
+              <input type="number" id="param-livraison_gratuite_min" placeholder="5000"/>
+            </div>
+            <div class="form-group">
+              <label for="param-commande_min">Commande minimum (HTG)</label>
+              <input type="number" id="param-commande_min" placeholder="500"/>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:var(--space-4)">
+          <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Enregistrer les paramètres</button>
+        </div>
+      </form>
+
+      <!-- Zones de livraison -->
+      <div class="form-card" style="margin-top:var(--space-8)">
+        <h3><i data-lucide="map-pin"></i> Zones de livraison</h3>
+
+        <div class="admin-table-card" style="box-shadow:none;margin-bottom:var(--space-6)">
+          <div style="overflow-x:auto">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Frais</th>
+                  <th>Délai</th>
+                  <th>Actif</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="zones-tbody">
+                <tr><td colspan="5" class="text-center" style="padding:24px"><div class="spinner" style="margin:0 auto"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:var(--space-3)">Ajouter une zone</h4>
+        <form id="zone-form" style="display:flex;gap:var(--space-3);align-items:flex-end;flex-wrap:wrap">
+          <div class="form-group" style="flex:1;min-width:150px">
+            <label for="zone-nom">Nom de la zone</label>
+            <input type="text" id="zone-nom" placeholder="Ex: Pétion-Ville" required/>
+          </div>
+          <div class="form-group" style="width:140px">
+            <label for="zone-frais">Frais (HTG)</label>
+            <input type="number" id="zone-frais" min="0" step="50" placeholder="250" required/>
+          </div>
+          <div class="form-group" style="width:140px">
+            <label for="zone-delai">Délai (heures)</label>
+            <input type="number" id="zone-delai" min="1" placeholder="3" required/>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="height:42px">+ Ajouter</button>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script src="../js/admin/parametres.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+

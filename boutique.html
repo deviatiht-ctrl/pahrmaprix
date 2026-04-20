@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boutique — Pharma prix</title>
+  <meta name="description" content="Parcourez notre catalogue de médicaments et produits de santé. Livraison rapide en Haïti."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/navbar.css"/>
+  <link rel="stylesheet" href="css/mobile-nav.css"/>
+  <link rel="stylesheet" href="css/boutique.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#00C16A"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Pharma prix"/>
+  <link rel="apple-touch-icon" href="icons/icon.svg"/>
+  <link rel="stylesheet" href="css/pwa.css"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon"><img src="icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span>
+        <span class="brand-text">Pharma<span class="brand-plus"> prix</span></span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html" class="active">Boutique</a>
+        <a href="ordonnance.html">Ordonnance</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="panier.html" class="navbar-cart" title="Panier"><i data-lucide="shopping-cart"></i> <span class="cart-badge-count" style="display:none">0</span></a>
+        <a href="admin/index.html" id="nav-admin-btn" class="btn btn-sm btn-ghost" style="display:none"><i data-lucide="settings"></i> Admin</a>
+        <a href="login.html" id="nav-login-btn" class="btn btn-sm btn-primary">Se connecter</a>
+        <div class="user-dropdown" style="display:none">
+          <button class="user-dropdown-btn"><span class="user-avatar">U</span><span id="nav-user-name">Utilisateur</span></button>
+          <div class="user-dropdown-menu">
+            <span class="dropdown-email" id="nav-user-email"></span>
+            <a href="profil.html"><i data-lucide="user"></i> Mon profil</a>
+            <a href="profil.html#commandes"><i data-lucide="package"></i> Mes commandes</a>
+            <a href="ordonnance.html"><i data-lucide="file-text"></i> Ordonnances</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="logout-btn danger"><i data-lucide="log-out"></i> Déconnexion</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <section class="section" style="padding-top:var(--space-6)">
+    <div class="container">
+
+      <!-- Search bar -->
+      <div class="boutique-search">
+        <div class="search-wrapper">
+          <span class="search-icon"><i data-lucide="search"></i></span>
+          <input type="text" id="boutique-search" placeholder="Rechercher un médicament, une marque..." autocomplete="off"/>
+          <button class="search-clear" id="search-clear"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <!-- Results bar -->
+      <div class="results-bar">
+        <div>
+          <span id="results-count"><strong>0</strong> produits trouvés</span>
+          <button class="btn btn-sm btn-ghost" id="mobile-filter-btn" style="margin-left:8px"><i data-lucide="sliders-horizontal"></i> Filtres</button>
+        </div>
+        <div class="sort-select">
+          <label for="sort-select">Trier par :</label>
+          <select id="sort-select">
+            <option value="popularite">Popularité</option>
+            <option value="prix_asc">Prix croissant</option>
+            <option value="prix_desc">Prix décroissant</option>
+            <option value="nom_asc">Nom A-Z</option>
+            <option value="nouveautes">Nouveautés</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Layout -->
+      <div class="boutique-layout">
+
+        <!-- Filters Sidebar (Desktop) -->
+        <aside class="filters-sidebar">
+          <h3>Filtres <button class="filter-clear" id="clear-filters">Effacer</button></h3>
+
+          <div class="filter-group">
+            <h4>Catégories</h4>
+            <div id="filter-categories"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Prix maximum</h4>
+            <div class="price-range">
+              <input type="range" id="price-range" min="0" max="50000" step="500" value="50000"/>
+              <div class="price-labels">
+                <span>HTG 0</span>
+                <span class="price-value" id="price-value">HTG 50,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Forme</h4>
+            <div id="filter-forme">
+              <label class="filter-checkbox"><input type="checkbox" value="comprime"/> <span>Comprimé</span></label>
+              <label class="filter-checkbox"><input type="checkbox" value="gelule"/> <span>Gélule</span></label>
+              <label class="filter-checkbox"><input type="checkbox" value="sirop"/> <span>Sirop</span></label>
+              <label class="filter-checkbox"><input type="checkbox" value="creme"/> <span>Crème</span></label>
+              <label class="filter-checkbox"><input type="checkbox" value="injection"/> <span>Injection</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-toggle">
+              <span>Disponible uniquement</span>
+              <label class="toggle"><input type="checkbox" id="filter-disponible"/><span class="toggle-slider"></span></label>
+            </div>
+            <div class="filter-toggle" style="margin-top:8px">
+              <span>Avec ordonnance</span>
+              <label class="toggle"><input type="checkbox" id="filter-ordonnance"/><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <div>
+          <div class="products-grid" id="products-grid"></div>
+          <div class="pagination" id="pagination" style="margin-top:var(--space-8)"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Filter Sheet -->
+  <div class="filter-overlay" id="filter-overlay">
+    <div class="filter-sheet">
+      <div class="filter-sheet-header">
+        <h3>Filtres</h3>
+        <button id="close-filter-sheet" style="background:none;border:none;font-size:1.2rem;cursor:pointer"><i data-lucide="x"></i></button>
+      </div>
+      <div class="filter-group">
+        <h4>Catégories</h4>
+        <div id="filter-categories-mobile"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Prix maximum</h4>
+        <div class="price-range">
+          <input type="range" id="price-range-mobile" min="0" max="50000" step="500" value="50000"/>
+          <div class="price-labels"><span>HTG 0</span><span>HTG 50,000</span></div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block apply-filters-btn" id="apply-filters-btn">Appliquer les filtres</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand"><span class="brand-icon"><img src="icons/logo.jpg" alt="Pharma prix" style="height:32px;width:32px;object-fit:contain;border-radius:6px;vertical-align:middle;"/></span><span class="brand-text">Pharma<span class="brand-plus"> prix</span></span></div>
+          <p>Votre pharmacie en ligne de confiance en Haïti.</p>
+        </div>
+        <div class="footer-col"><h4>Navigation</h4><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="ordonnance.html">Ordonnance</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Mon compte</h4><a href="login.html">Connexion</a><a href="register.html">Inscription</a><a href="profil.html">Mon profil</a></div>
+        <div class="footer-col"><h4>Contact</h4><p><i data-lucide="map-pin"></i> Port-au-Prince, Haïti</p><p><i data-lucide="phone"></i> +509 XX XX XXXX</p><p><i data-lucide="mail"></i> info@pharmaprix.ht</p></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2024 Pharma prix. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav">
+    <a href="index.html" class="mobile-nav-item"><span class="nav-icon"><i data-lucide="home"></i></span><span class="nav-label">Accueil</span></a>
+    <a href="boutique.html" class="mobile-nav-item active"><span class="nav-icon"><i data-lucide="pill"></i></span><span class="nav-label">Boutique</span></a>
+    <a href="panier.html" class="mobile-nav-item"><span class="nav-icon"><i data-lucide="shopping-cart"></i></span><span class="nav-label">Panier</span><span class="cart-badge-count badge-count" style="display:none">0</span></a>
+    <a href="profil.html" class="mobile-nav-item" style="display:none"><span class="nav-icon"><i data-lucide="user"></i></span><span class="nav-label">Profil</span></a>
+    <a href="login.html" class="mobile-nav-item"><span class="nav-icon"><i data-lucide="log-in"></i></span><span class="nav-label">Connexion</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/boutique.js"></script>
+  <script src="js/pwa.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
